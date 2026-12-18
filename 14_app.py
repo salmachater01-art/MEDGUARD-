@@ -106,8 +106,7 @@ footer {
 
 @st.cache_resource
 def load_model():
-    return joblib.load(
-        "results/models/svm_adjusted_pipeline.pkl"
+    return joblib.load("svm_deployment_bundle.pkl")
     )
 
 model = load_model()
