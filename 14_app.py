@@ -104,12 +104,21 @@ footer {
 # 2. CHARGEMENT DU MODELE AJUSTE
 # ==========================================
 
+# ==============================
+# 2. CHARGEMENT DU MODELE AJUSTE
+# ==============================
+
 @st.cache_resource
 def load_model():
     return joblib.load("svm_deployment_bundle.pkl")
-    )
 
-model = load_model()
+bundle = load_model()
+
+model = bundle["model"]
+scaler = bundle["scaler"]
+encoder = bundle["encoder"]
+numeric_columns = bundle["numeric_columns"]
+feature_names = bundle["feature_names"]
 
 THRESHOLD = -0.1
 
